@@ -1,0 +1,8 @@
+{
+  "name": "@kevinsearch/compat",
+  "version": "0.0.0",
+  "description": "Compatibility shims for @kevinsearch v1 API — reserved placeholder, not yet published",
+  "license": "BUSL-1.1",
+  "private": true,
+  "sideEffects": false
+}

@@ -1,0 +1,62 @@
+{
+  "name": "@kevinsearch/keyword",
+  "version": "0.1.0",
+  "description": "BM25 + NGram full-text keyword search engine for @kevinsearch (Stream 1)",
+  "license": "BUSL-1.1",
+  "private": false,
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "browser": "./dist/index.mjs",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "keywords": [
+    "kevinsearch",
+    "search",
+    "full-text",
+    "bm25",
+    "ngram",
+    "keyword",
+    "offline"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kevinthi/kevinsearch.git",
+    "directory": "packages/keyword"
+  },
+  "bugs": {
+    "url": "https://github.com/kevinthi/kevinsearch/issues"
+  },
+  "homepage": "https://github.com/kevinthi/kevinsearch#readme",
+  "publishConfig": { "provenance": true },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "cp ../../LICENSE ./ && cp ../../CHANGELOG.md ./ && cp ../../NOTICE ./ || true",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@kevinsearch/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@kevinsearch/adapter-memory": "workspace:*",
+    "@types/node": "^20.19.37",
+    "tsup": "8",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  }
+}

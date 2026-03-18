@@ -1,0 +1,126 @@
+name: Publish to NPM
+
+# This workflow only runs when:
+#   1. A version tag is pushed (e.g. after `pnpm changeset version` bumps versions)
+#   2. Manually triggered from the Actions tab (workflow_dispatch)
+#
+# Quality gates (typecheck / test / build) live in ci.yml and run on every push.
+# This file is ONLY for the npm publish step.
+#
+# Prerequisites before first publish:
+#   - Add NPM_TOKEN secret: GitHub repo → Settings → Secrets → NPM_TOKEN
+#     (create an Automation token at npmjs.com → Access Tokens)
+on:
+  workflow_dispatch:    # manual trigger from GitHub Actions UI
+  push:
+    tags:
+      - 'v*.*.*'        # triggered by `git tag v1.0.0 && git push --tags`
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  publish:
+    name: Build and Publish to NPM
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write       # push version-bump commits + create GitHub Releases
+      pull-requests: write  # open / update the Changesets "Version Packages" PR
+      id-token: write       # OIDC token for npm provenance attestation
+
+    steps:
+      # Full history required so Changesets can diff against published tags
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      # registry-url writes .npmrc that reads NODE_AUTH_TOKEN — required for npm publish
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      # Native build tools required by better-sqlite3 (node-gyp)
+      - name: Install native build tools
+        run: sudo apt-get install -y python3 make g++
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Run quality gates again here as a safety net before publish
+      - name: Typecheck
+        run: pnpm turbo typecheck
+
+      - name: Test
+        run: pnpm turbo test
+
+      - name: Build
+        run: pnpm turbo build
+
+      # B-1 / G-07: Generate Software Bill of Materials (SBOM) — SLSA Level 2
+      # continue-on-error: true ensures SBOM failure never blocks publish
+      - name: Generate SBOM
+        run: npx --yes @cyclonedx/cdxgen --output bom.json --format json
+        continue-on-error: true
+
+      - name: Upload SBOM artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-${{ github.sha }}
+          path: bom.json
+          if-no-files-found: warn
+
+      # Changesets publish (BUG-1 fixed: duplicate step removed):
+      #   - If changeset files exist: opens/updates a "Version Packages" PR
+      #   - If no changeset files: publishes all packages not yet on npm
+      #   publishConfig.provenance: true + id-token: write = OIDC attestation
+      - name: Create Version PR or Publish
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          publish: pnpm changeset publish
+          title: "chore: release packages"
+          commit: "chore: release packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # NPM automation token — create at npmjs.com → Access Tokens → Automation
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # G-14: RC auto-promotion gate — dormant until G-10 (beta channel) is activated.
+      # Triggers only when publishing a beta tag. Creates a GitHub Issue checklist
+      # that must be manually closed before promoting beta → latest.
+      - name: Create RC Promotion Checklist
+        if: contains(github.ref, 'beta') && steps.changesets.outputs.published == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'RC: Promote beta → latest',
+              labels: ['release'],
+              body: [
+                '## Beta → Latest Promotion Checklist',
+                '',
+                'Complete all items before promoting to `@latest` tag.',
+                '',
+                '- [ ] `pnpm --filter playground start` runs without errors',
+                '- [ ] `keyword-demo.ts` returns hits > 0',
+                '- [ ] `scan-demo.ts` returns hits > 0',
+                '- [ ] No breaking changes reported by community testers',
+                '- [ ] All CI checks green on `main`',
+                '- [ ] Bundle sizes within limits (check bundlephobia)',
+                '',
+                '> Close this issue to mark the checklist complete.',
+                '> Then run: `pnpm changeset pre exit` to cut the `@latest` release.',
+              ].join('\n'),
+            })
+

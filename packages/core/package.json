@@ -1,0 +1,61 @@
+{
+  "name": "@kevinsearch/core",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript interfaces and pipeline for @kevinsearch — 100 to 100M+ records",
+  "license": "BUSL-1.1",
+  "private": false,
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "browser": "./dist/index.mjs",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.mjs",
+      "require": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "keywords": [
+    "kevinsearch",
+    "search",
+    "typescript",
+    "interfaces",
+    "pipeline",
+    "core"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kevinthi/kevinsearch.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/kevinthi/kevinsearch/issues"
+  },
+  "homepage": "https://github.com/kevinthi/kevinsearch#readme",
+  "publishConfig": { "provenance": true },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "cp ../../LICENSE ./ && cp ../../CHANGELOG.md ./ && cp ../../NOTICE ./ || true",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "tsup": "8",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  }
+}

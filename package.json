@@ -1,0 +1,37 @@
+{
+  "name": "@kevinsearch/workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "@kevinsearch monorepo — Universal TypeScript Search Library",
+  "packageManager": "pnpm@10.31.0",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "turbo run typecheck && turbo run test && turbo run build && changeset publish"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["better-sqlite3"]
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.30.0",
+    "@typescript-eslint/eslint-plugin": "^8.56.1",
+    "@typescript-eslint/parser": "^8.56.1",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^10.0.3",
+    "fast-check": "^4.6.0",
+    "prettier": "^3.8.1",
+    "turbo": "^2.8.14",
+    "typescript": "^5.0.0",
+    "vitest": "^3.2.4"
+  }
+}

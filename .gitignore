@@ -1,0 +1,16 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+.DS_Store
+coverage
+*.log
+.env
+.env.local
+.vscode
+
+# Playground runtime artifacts — generated at boot, never committed
+apps/playground/data/
+
+# Backup files
+*.bak

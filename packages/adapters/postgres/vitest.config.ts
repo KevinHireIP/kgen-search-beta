@@ -1,0 +1,16 @@
+// Coverage threshold: >80% — CTX-11
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    globals: true,
+    environment: 'node',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      thresholds: {
+        lines: 80,
+      },
+    },
+  },
+})

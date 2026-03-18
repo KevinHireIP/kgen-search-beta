@@ -1,0 +1,59 @@
+{
+  "name": "@kevinsearch/adapter-sqlite",
+  "version": "0.1.0",
+  "description": "SQLite adapter for @kevinsearch — file-based persistence, 10K–1M records",
+  "license": "BUSL-1.1",
+  "private": false,
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "keywords": [
+    "kevinsearch",
+    "search",
+    "adapter",
+    "sqlite",
+    "persistence"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kevinthi/kevinsearch.git",
+    "directory": "packages/adapters/sqlite"
+  },
+  "bugs": {
+    "url": "https://github.com/kevinthi/kevinsearch/issues"
+  },
+  "homepage": "https://github.com/kevinthi/kevinsearch#readme",
+  "publishConfig": { "provenance": true },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "cp ../../../LICENSE ./ && cp ../../../CHANGELOG.md ./ && cp ../../../NOTICE ./ || true",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@kevinsearch/core": "workspace:*",
+    "better-sqlite3": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "tsup": "8",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  }
+}

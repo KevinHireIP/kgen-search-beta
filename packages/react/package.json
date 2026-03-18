@@ -1,0 +1,68 @@
+{
+  "name": "@kevinsearch/react",
+  "version": "0.1.0",
+  "description": "React hooks and headless components for @kevinsearch — engine-agnostic",
+  "license": "BUSL-1.1",
+  "private": false,
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.mjs",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "keywords": [
+    "kevinsearch",
+    "search",
+    "react",
+    "hooks",
+    "headless",
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kevinthi/kevinsearch.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/kevinthi/kevinsearch/issues"
+  },
+  "homepage": "https://github.com/kevinthi/kevinsearch#readme",
+  "publishConfig": { "provenance": true },
+  "scripts": {
+    "build": "tsup",
+    "prepack": "cp ../../LICENSE ./ && cp ../../CHANGELOG.md ./ && cp ../../NOTICE ./ || true",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@kevinsearch/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.0.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "jsdom": "^28.1.0",
+    "tsup": "8",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  }
+}

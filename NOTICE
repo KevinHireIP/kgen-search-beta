@@ -1,0 +1,40 @@
+@kevinsearch — Universal TypeScript Search Library
+Copyright (C) 2024–2026 Kevin Thi. All rights reserved.
+https://github.com/kevinthi/kevinsearch
+
+This software is distributed under the Business Source License 1.1 (BUSL-1.1).
+A copy of the full license is included in the LICENSE file at the root of this
+repository and is also available at:
+  https://mariadb.com/bsl11/
+
+PERMITTED USE
+  You may use this software free of charge for any purpose that is not a
+  "Production Use" as defined in the License Parameters section of the LICENSE
+  file. This includes development, testing, evaluation, and internal use.
+
+RESTRICTED USE (requires a commercial license)
+  Using this software — or any derivative work — to provide a search service
+  to third parties (e.g. search-as-a-service, SaaS, embedded OEM product) is
+  a "Production Use" and requires a separate commercial license from Kevin Thi.
+  Contact: kevinthi@example.com
+
+CHANGE DATE
+  On 2030-01-01, the License Parameters change and the software becomes
+  available under the Apache License, Version 2.0, as published by the
+  Apache Software Foundation (https://www.apache.org/licenses/LICENSE-2.0).
+
+THIRD-PARTY COMPONENTS
+  This repository includes or depends on third-party open-source software.
+  Each package's own license applies to that package and is independent of
+  the BUSL-1.1 license governing @kevinsearch source code.
+  See the individual package.json files for dependency provenance.
+
+  Notable runtime dependency licenses:
+    better-sqlite3  — MIT License
+    pg              — MIT License
+    react           — MIT License (peer dependency, not bundled)
+
+TRADEMARK
+  "KgenSearch" and "@kevinsearch" are unregistered trademarks of Kevin Thi.
+  You may not use these names to endorse or promote products derived from
+  this software without prior written permission.

@@ -1,0 +1,34 @@
+version: 2
+updates:
+  # npm — all packages in the monorepo
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    groups:
+      # Group all dev tooling updates into one PR to reduce noise
+      dev-tooling:
+        patterns:
+          - "typescript*"
+          - "tsup*"
+          - "vitest*"
+          - "eslint*"
+          - "turbo*"
+          - "@changesets/*"
+      # Group all Vite/React playground deps
+      playground:
+        patterns:
+          - "vite*"
+          - "@vitejs/*"
+          - "react*"
+          - "@types/react*"
+
+  # GitHub Actions — keep action versions up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
