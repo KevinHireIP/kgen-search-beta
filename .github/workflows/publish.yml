@@ -99,7 +99,7 @@ jobs:
       # that must be manually closed before promoting beta → latest.
       - name: Create RC Promotion Checklist
         if: contains(github.ref, 'beta') && steps.changesets.outputs.published == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             github.rest.issues.create({
