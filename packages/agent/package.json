@@ -58,7 +58,7 @@
     "franc-min": "^6.2.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "^25.5.2",
     "tsup": "8",
     "typescript": "^5.0.0",
     "vitest": "^3.0.0"
