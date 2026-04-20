@@ -56,7 +56,7 @@
     "@kevinsearch/adapter-memory": "workspace:*",
     "@types/node": "^20.19.37",
     "tsup": "8",
-    "typescript": "^5.0.0",
-    "vitest": "^3.0.0"
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.4"
   }
 }
